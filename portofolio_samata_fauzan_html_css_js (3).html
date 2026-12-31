@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Samata Fauzan — Light Editorial ASCII</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Instrument Serif, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       CSS KUSTOM: LIGHT EDITORIAL ASCII & PERSONA MENU
+    ========================================================= */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF9F6;
+      color: #1A1A1A;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        linear-gradient(to right, #E6E4DF 1px, transparent 1px),
+        linear-gradient(to bottom, #E6E4DF 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+    ::selection {
+      background-color: rgba(224, 90, 43, 0.16);
+      color: #1A1A1A;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Infinite Smooth Marquee ke Kanan */
+    @keyframes marquee-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .animate-marquee-right {
+      display: flex;
+      width: max-content;
+      animation: marquee-right 34s linear infinite;
+    }
+    .marquee-wrapper:hover .animate-marquee-right {
+      animation-play-state: paused;
+    }
+
+    /* Animasi Toast & Modal */
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim {
+      animation: toast-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Tombol Menu Interaktif Bergaya Game Persona */
+    .persona-btn {
+      transform: skewX(-10deg);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.16s ease,
+                  color 0.16s ease,
+                  box-shadow 0.16s ease,
+                  border-color 0.16s ease;
+    }
+    .persona-btn-inner {
+      transform: skewX(10deg);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .persona-btn:hover,
+    .persona-btn:focus-visible,
+    .persona-btn.is-active {
+      transform: skewX(-10deg) translateX(10px);
+      border-color: #1A1A1A;
+      box-shadow: -5px 5px 0px #1A1A1A;
+    }
+    .persona-btn-vermilion:hover,
+    .persona-btn-vermilion:focus-visible,
+    .persona-btn-vermilion.is-active {
+      background-color: #E05A2B;
+      color: #FAF9F6;
+    }
+    .persona-btn-slate:hover,
+    .persona-btn-slate:focus-visible,
+    .persona-btn-slate.is-active {
+      background-color: #4F6BED;
+      color: #FAF9F6;
+    }
+    .persona-cursor {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    .persona-btn:hover .persona-cursor,
+    .persona-btn:focus-visible .persona-cursor,
+    .persona-btn.is-active .persona-cursor {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Efek Sorot Pulse saat berpindah section dari Menu Persona */
+    @keyframes section-highlight {
+      0% { background-color: rgba(224, 90, 43, 0.16); box-shadow: 0 0 0 6px rgba(224, 90, 43, 0.08); }
+      50% { background-color: rgba(79, 107, 237, 0.12); box-shadow: 0 0 0 10px rgba(79, 107, 237, 0.05); }
+      100% { background-color: transparent; box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    }
+    .section-pulse {
+      animation: section-highlight 1.3s ease-out forwards;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- =========================================================
+       MODAL POPUP GALERI DOKUMENTASI
+  ========================================================= -->
+  <div
+    id="gallery-modal"
+    class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-[#1A1A1A]/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      id="gallery-modal-box"
+      class="w-full max-w-lg bg-[#FAF9F6] border border-[#1A1A1A] rounded-2xl p-5 sm:p-6 shadow-[6px_6px_0px_#1A1A1A] relative toast-anim"
+    >
+      <div class="flex items-center justify-between border-b border-[#E5E2DC] pb-3 mb-4">
+        <span id="modal-index" class="font-mono-tech text-[11px] text-[#595959]">:: DOKUMENTASI / #01</span>
+        <button
+          type="button"
+          id="modal-close-btn"
+          class="font-mono-tech text-[11px] px-2.5 py-1 rounded border border-[#1A1A1A] bg-white hover:bg-[#1A1A1A] hover:text-[#FAF9F6] transition-colors cursor-pointer"
+        >
+          [ ESC / TUTUP ]
+        </button>
+      </div>
+
+      <div
+        id="modal-art-bg"
+        class="aspect-[16/9] w-full rounded-xl bg-gradient-to-br from-[#FCEEE8] to-[#FAF9F6] border border-[#E5E2DC] flex items-center justify-center p-6 mb-5"
+      >
+        <pre id="modal-ascii" class="font-mono-tech text-sm sm:text-base leading-snug select-none text-left"></pre>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px]">
+          <span id="modal-role" class="text-[#E05A2B] font-medium"></span>
+          <span id="modal-period" class="text-[#595959]"></span>
+        </div>
+        <h3 id="modal-title" class="font-serif-editorial text-3xl text-[#1A1A1A] leading-tight"></h3>
+        <p id="modal-desc" class="text-sm text-[#595959] leading-relaxed"></p>
+        <div id="modal-tags" class="flex flex-wrap gap-2 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFIKASI
+  ========================================================= -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 toast-anim">
+    <div class="bg-[#1A1A1A] text-[#FAF9F6] px-4 py-3 rounded-full text-xs font-mono-tech flex items-center gap-2.5 shadow-xl border border-[#1A1A1A]">
+      <span class="w-2 h-2 rounded-full bg-[#E05A2B] inline-block shrink-0"></span>
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- =========================================================
+         1. HERO SECTION (Split 2-Kolom + Menu Persona + Bingkai ASCII)
+    ========================================================= -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24 border-b border-[#E5E2DC]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Kolom Kiri -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 font-mono-tech text-[11px] sm:text-xs text-[#595959] bg-white border border-[#E5E2DC] px-3 py-1.5 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E05A2B]"></span>
+            <span>[ 2026 // INFORMATICS_ITS ]</span>
+          </div>
+
+          <h1 class="font-serif-editorial text-5xl sm:text-6xl lg:text-[4.75rem] leading-[0.98] tracking-[-0.02em] text-[#1A1A1A]">
+            Portofolio<br />
+            Samata <span class="italic text-[#E05A2B]">Fauzan.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-[#595959] max-w-lg leading-relaxed">
+            Mahasiswa Teknik Informatika ITS Angkatan 2026 yang tertarik pada
+            <span class="text-[#1A1A1A] font-medium">web engineering</span>,
+            <span class="text-[#1A1A1A] font-medium">AI automation</span>, dan
+            <span class="text-[#1A1A1A] font-medium">desain UI/UX</span> yang tenang serta terstruktur.
+          </p>
+
+          <!-- Persona-style Interactive Game Menu -->
+          <div class="pt-2 space-y-2.5 max-w-xs" aria-label="Menu Navigasi Interaktif">
+            <p class="font-mono-tech text-[10px] uppercase tracking-widest text-[#595959]">
+              :: PILIH MENU <span class="text-[#4F6BED]">(↑ ↓ · ENTER)</span>
+            </p>
+            <div id="persona-menu" class="flex flex-col gap-2.5">
+              <button type="button" data-target="tentang" class="persona-btn persona-btn-vermilion is-active w-full text-left px-5 py-2.5 bg-white border border-[#E5E2DC] text-[#1A1A1A] font-mono-tech text-xs font-semibold tracking-wider cursor-pointer">
+                <span class="persona-btn-inner">
+                  <span class="persona-cursor" aria-hidden="true">▸</span>
+                  <span>01 / TENTANG</span>
+                </span>
+              </button>
+              <button type="button" data-target="pengalaman" class="persona-btn persona-btn-slate w-full text-left px-5 py-2.5 bg-white border border-[#E5E2DC] text-[#1A1A1A] font-mono-tech text-xs font-semibold tracking-wider cursor-pointer">
+                <span class="persona-btn-inner">
+                  <span class="persona-cursor" aria-hidden="true">▸</span>
+                  <span>02 / PENGALAMAN</span>
+                </span>
+              </button>
+              <button type="button" data-target="keahlian" class="persona-btn persona-btn-vermilion w-full text-left px-5 py-2.5 bg-white border border-[#E5E2DC] text-[#1A1A1A] font-mono-tech text-xs font-semibold tracking-wider cursor-pointer">
+                <span class="persona-btn-inner">
+                  <span class="persona-cursor" aria-hidden="true">▸</span>
+                  <span>03 / KEAHLIAN</span>
+                </span>
+              </button>
+              <button type="button" data-target="cv" class="persona-btn persona-btn-slate w-full text-left px-5 py-2.5 bg-white border border-[#E5E2DC] text-[#1A1A1A] font-mono-tech text-xs font-semibold tracking-wider cursor-pointer">
+                <span class="persona-btn-inner">
+                  <span class="persona-cursor" aria-hidden="true">▸</span>
+                  <span>04 / FULL CV</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Bingkai Foto Portrait 4:5 dengan Sudut ASCII -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[330px] sm:max-w-[360px]">
+            <div class="relative bg-white border border-[#E5E2DC] rounded-2xl p-4 shadow-sm">
+              <span aria-hidden="true" class="absolute -top-2.5 -left-1.5 font-mono-tech text-xs text-[#1A1A1A] bg-[#FAF9F6] px-1 select-none">+</span>
+              <span aria-hidden="true" class="absolute -top-2.5 -right-1.5 font-mono-tech text-xs text-[#1A1A1A] bg-[#FAF9F6] px-1 select-none">+</span>
+              <span aria-hidden="true" class="absolute -bottom-2.5 -left-1.5 font-mono-tech text-xs text-[#1A1A1A] bg-[#FAF9F6] px-1 select-none">+</span>
+              <span aria-hidden="true" class="absolute -bottom-2.5 -right-1.5 font-mono-tech text-xs text-[#1A1A1A] bg-[#FAF9F6] px-1 select-none">+</span>
+
+              <!-- Ganti blok ini dengan <img src="fauzan.jpg" alt="Samata Fauzan" class="w-full h-full object-cover" /> -->
+              <div class="aspect-[4/5] w-full rounded-xl bg-gradient-to-b from-[#ECECE7] to-[#E5E2DC] overflow-hidden relative flex flex-col items-center justify-center p-6 text-center border border-[#E5E2DC]/70">
+                <div class="w-20 h-20 rounded-full border border-[#595959]/30 bg-white/60 flex items-center justify-center mb-4">
+                  <span class="font-serif-editorial text-3xl text-[#1A1A1A]">SF</span>
+                </div>
+                <p class="font-mono-tech text-[11px] text-[#1A1A1A] font-medium">
+                  images/fauzan.jpg
+                </p>
+                <p class="text-xs text-[#595959] mt-1 max-w-[200px]">
+                  Ganti area ini dengan foto portrait rasio 4:5 Anda
+                </p>
+              </div>
+
+              <div class="mt-3 flex items-center justify-between font-mono-tech text-[10px] text-[#595959]">
+                <span>+--- loc: -7.28, 112.79</span>
+                <span class="text-[#E05A2B]">● SBY ---+</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. 01 / TENTANG
+    ========================================================= -->
+    <section id="tentang" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-b border-[#E5E2DC] scroll-mt-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+        <div data-section-header="tentang" class="lg:col-span-5 space-y-3 p-2 -m-2 transition-colors">
+          <p class="font-mono-tech text-xs text-[#595959] tracking-wider uppercase">01 / Tentang</p>
+          <h2 class="font-serif-editorial text-4xl sm:text-5xl leading-[1.04] tracking-tight text-[#1A1A1A]">
+            Menghubungkan kode, otomasi, dan desain yang jernih.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-4 text-[15px] sm:text-base text-[#595959] leading-relaxed">
+            <p>
+              Saya <span class="text-[#1A1A1A] font-medium">Samata Fauzan Aliyyu Dahlan</span>, mahasiswa Teknik Informatika Institut Teknologi Sepuluh Nopember (ITS) Angkatan 2026 yang berbasis di Sidoarjo dan Surabaya.
+            </p>
+            <p>
+              Fokus eksplorasi saya mencakup pengembangan perangkat lunak dengan
+              <span class="text-[#1A1A1A] font-medium">C, C++, dan JavaScript/React</span>,
+              perancangan sistem otomasi berbasis AI, dasar-dasar robotika menggunakan
+              <span class="text-[#1A1A1A] font-medium">Arduino/ESP32</span>,
+              serta perancangan antarmuka (UI/UX) yang rapi dan mudah digunakan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+            <div class="bg-white border border-[#DFDDD8] rounded-xl p-4">
+              <p class="font-mono-tech text-[10px] text-[#595959] uppercase">Institusi</p>
+              <p class="text-sm font-medium text-[#1A1A1A] mt-1">ITS Surabaya</p>
+            </div>
+            <div class="bg-white border border-[#DFDDD8] rounded-xl p-4">
+              <p class="font-mono-tech text-[10px] text-[#595959] uppercase">Domisili</p>
+              <p class="text-sm font-medium text-[#1A1A1A] mt-1">Sidoarjo / SBY</p>
+            </div>
+            <div class="bg-white border border-[#DFDDD8] rounded-xl p-4 col-span-2 sm:col-span-1">
+              <p class="font-mono-tech text-[10px] text-[#595959] uppercase">Angkatan</p>
+              <p class="text-sm font-medium text-[#4F6BED] mt-1">Informatics '26</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. 02 / PENGALAMAN + GALERI MARQUEE
+    ========================================================= -->
+    <section id="pengalaman" class="py-16 sm:py-24 border-b border-[#E5E2DC] overflow-hidden scroll-mt-12">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div data-section-header="pengalaman" class="space-y-3 mb-10 inline-block p-2 -m-2">
+          <p class="font-mono-tech text-xs text-[#595959] tracking-wider uppercase">02 / Pengalaman</p>
+          <h2 class="font-serif-editorial text-4xl sm:text-5xl leading-none tracking-tight text-[#1A1A1A]">
+            Organisasi, kepanitiaan &amp; hackathon.
+          </h2>
+          <p class="font-mono-tech text-[11px] text-[#595959]">
+            :: Terbaru di atas → Terlama di bawah
+          </p>
+        </div>
+
+        <!-- Timeline Vertikal ala LinkedIn -->
+        <div class="relative pl-6 sm:pl-8 mb-14 max-w-3xl">
+          <!-- Garis vertikal penghubung -->
+          <div class="absolute left-[7px] sm:left-[9px] top-2 bottom-2 w-px bg-[#DFDDD8]" aria-hidden="true"></div>
+          <div id="experience-list" class="flex flex-col gap-6"></div>
+        </div>
+
+        <div class="flex items-center justify-between mb-4">
+          <p class="font-mono-tech text-[11px] text-[#595959] uppercase tracking-wider">
+            :: Dokumentasi Kegiatan (Klik kartu untuk detail · Hover untuk jeda)
+          </p>
+        </div>
+      </div>
+
+      <!-- Infinite Smooth Marquee (Bergeser ke Kanan) -->
+      <div class="marquee-wrapper w-full overflow-hidden py-2">
+        <div id="marquee-track" class="animate-marquee-right gap-5 px-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. 03 / KEAHLIAN (Logo SVG Resmi + Filter Kategori)
+    ========================================================= -->
+    <section id="keahlian" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-b border-[#E5E2DC] scroll-mt-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div data-section-header="keahlian" class="space-y-3 inline-block p-2 -m-2">
+          <p class="font-mono-tech text-xs text-[#595959] tracking-wider uppercase">03 / Keahlian</p>
+          <h2 class="font-serif-editorial text-4xl sm:text-5xl leading-none tracking-tight text-[#1A1A1A]">
+            Bahasa, framework &amp; perangkat.
+          </h2>
+        </div>
+
+        <div id="skill-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori keahlian"></div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- =========================================================
+         5. 04 / FULL CV
+    ========================================================= -->
+    <section id="cv" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 scroll-mt-12">
+      <div class="bg-white border border-[#E5E2DC] rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8 relative overflow-hidden">
+        <div data-section-header="cv" class="space-y-3 p-2 -m-2">
+          <p class="font-mono-tech text-xs text-[#595959] tracking-wider uppercase">04 / Full CV</p>
+          <h2 class="font-serif-editorial text-4xl sm:text-5xl leading-none text-[#1A1A1A]">
+            Arsip riwayat hidup lengkap.
+          </h2>
+
+          <div class="inline-flex items-center gap-3 bg-[#FAF9F6] border border-[#E5E2DC] rounded-xl px-4 py-3 mt-2">
+            <div class="w-9 h-10 rounded-lg bg-[#E05A2B]/10 border border-[#E05A2B]/30 flex items-center justify-center font-mono-tech text-[10px] font-semibold text-[#E05A2B]">
+              PDF
+            </div>
+            <div>
+              <p class="font-mono-tech text-xs font-medium text-[#1A1A1A]">CV_Samata_Fauzan.pdf</p>
+              <p class="font-mono-tech text-[10px] text-[#595959]">Updated Dec 2026 · PDF</p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="download-cv-btn"
+          class="shrink-0 bg-[#1A1A1A] text-[#FAF9F6] hover:bg-[#E05A2B] px-7 py-3.5 rounded-full text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Unduh Full CV</span>
+          <span class="font-mono-tech text-xs">↓</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. FOOTER MINIMAL
+  ========================================================= -->
+  <footer class="border-t border-[#DFDDD8] bg-[#FAF9F6]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#595959]">
+      <p class="text-center sm:text-left">
+        © 2026 Samata Fauzan Aliyyu Dahlan — HTML, CSS &amp; JavaScript · Light Editorial ASCII.
+      </p>
+      <div class="flex items-center gap-5 font-mono-tech text-[11px]">
+        <a href="https://github.com/samatafauzan" target="_blank" rel="noopener noreferrer" class="hover:text-[#1A1A1A] transition-colors">GitHub</a>
+        <a href="https://linkedin.com/in/samatafauzan" target="_blank" rel="noopener noreferrer" class="hover:text-[#4F6BED] transition-colors">LinkedIn</a>
+        <a href="mailto:fauzan@example.com" class="hover:text-[#E05A2B] transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT VANILLA (INTERAKTIVITAS LENGKAP)
+  ========================================================= -->
+  <script>
+    (function () {
+      // --- LOGO SVG RESMI ---
+      const TECH_LOGOS = {
+        c: `<svg viewBox="0 0 128 128" class="w-10 h-10" aria-label="Logo Bahasa C"><path fill="#A8B9CC" d="M117.5 33.5l.3-.2c-.6-1.1-1.5-2.1-2.4-2.6L67.1 2.9c-.8-.5-1.9-.7-3.1-.7-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.1.2 2.4.9 3.4l-.2.1c.5.8 1.2 1.5 1.9 1.9l48.2 27.9c.8.5 1.9.7 3.1.7 1.2 0 2.3-.3 3.1-.7l48-27.9c1.7-1 2.9-3.5 2.9-5.4V36.1c.1-1.1-.1-2-.4-2.6z"/><path fill="#00599C" d="M64 2.2c-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.9 1.2 4.4 2.9 5.4l48 27.9c.8.5 1.9.7 3.1.7V2.2z"/><path fill="#004482" d="M115.4 30.7L67.1 2.9c-.8-.5-1.9-.7-3.1-.7v123.6c1.2 0 2.3-.3 3.1-.7l48-27.9c1.7-1 2.9-3.5 2.9-5.4V36.1c0-1.9-1.1-4.3-2.6-5.4z"/><path fill="#FFF" d="M64 96.4c-17.8 0-32.4-14.5-32.4-32.4S46.2 31.6 64 31.6c12.1 0 22.7 6.7 28.2 16.6L77.8 56.5c-2.7-4.8-7.9-8-13.8-8-8.6 0-15.6 7-15.6 15.6S55.4 79.7 64 79.7c6.1 0 11.4-3.5 14-8.6l14.5 8.1C87 89.4 76.3 96.4 64 96.4z"/></svg>`,
+        cpp: `<svg viewBox="0 0 128 128" class="w-10 h-10" aria-label="Logo Bahasa C++"><path fill="#659AD2" d="M115.4 30.7L67.1 2.9c-.8-.5-1.9-.7-3.1-.7-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.9 1.2 4.4 2.9 5.4l48 27.9c.8.5 1.9.7 3.1.7 1.2 0 2.3-.3 3.1-.7l48-27.9c1.7-1 2.9-3.5 2.9-5.4V36.1c0-1.9-1.1-4.3-2.6-5.4z"/><path fill="#00599C" d="M64 2.2c-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.9 1.2 4.4 2.9 5.4l48 27.9c.8.5 1.9.7 3.1.7V2.2z"/><path fill="#004482" d="M115.4 30.7L67.1 2.9c-.8-.5-1.9-.7-3.1-.7v123.6c1.2 0 2.3-.3 3.1-.7l48-27.9c1.7-1 2.9-3.5 2.9-5.4V36.1c0-1.9-1.1-4.3-2.6-5.4z"/><path fill="#FFF" d="M64 96.4c-17.8 0-32.4-14.5-32.4-32.4S46.2 31.6 64 31.6c12.1 0 22.7 6.7 28.2 16.6L77.8 56.5c-2.7-4.8-7.9-8-13.8-8-8.6 0-15.6 7-15.6 15.6S55.4 79.7 64 79.7c6.1 0 11.4-3.5 14-8.6l14.5 8.1C87 89.4 76.3 96.4 64 96.4zm29.7-28.4v-7.2h-7.2v-3.6h7.2V50h3.6v7.2h7.2v3.6h-7.2V68h-3.6zm18 0v-7.2h-7.2v-3.6h7.2V50h3.6v7.2h7.2v3.6h-7.2V68h-3.6z"/></svg>`,
+        js: `<svg viewBox="0 0 128 128" class="w-10 h-10 rounded-md" aria-label="Logo JavaScript"><rect width="128" height="128" fill="#F7DF1E"/><path fill="#1A1A1A" d="M33.8 106.1l9.9-6c1.9 3.4 3.6 6.2 7.8 6.2 4 0 6.5-1.6 6.5-7.6V57.2h12.1v41.7c0 12.6-7.4 18.4-18.2 18.4-9.8 0-15.5-5.1-18.1-11.2zm42.6-1.3l9.9-5.7c2.6 4.2 6 7.4 12 7.4 5 0 8.2-2.5 8.2-6 0-4.2-3.3-5.7-8.8-8.1l-3-1.3c-8.7-3.7-14.5-8.4-14.5-18.2 0-9.1 6.9-16 17.7-16 7.7 0 13.2 2.7 17.2 9.7l-9.4 6c-2.1-3.7-4.3-5.2-7.8-5.2-3.5 0-5.8 2.2-5.8 5.2 0 3.6 2.2 5.1 7.4 7.4l3 1.3c10.3 4.4 16 8.9 16 19 0 10.9-8.6 16.9-20.1 16.9-11.3 0-18.5-5.4-22-12.4z"/></svg>`,
+        ts: `<svg viewBox="0 0 128 128" class="w-10 h-10 rounded-md" aria-label="Logo TypeScript"><rect width="128" height="128" fill="#3178C6"/><path fill="#FFF" d="M23.5 64v8.2h15.2v42.5h11.3V72.2h15.2V64H23.5zm47.2 38.4c2.8 4.4 7.3 8.1 14.3 8.1 8.5 0 14.2-4.4 14.2-12.1 0-7.2-4.4-10.3-12.5-13.7l-2.6-1.1c-4.4-1.9-6.3-3.1-6.3-6.1 0-2.5 1.9-4.4 4.9-4.4 3 0 4.9 1.2 6.6 4.4l8.1-5.2c-3.4-6-8.2-8.4-14.7-8.4-9.2 0-15.1 5.8-15.1 13.5 0 7.5 4.4 11.1 11.2 14l2.6 1.1c4.8 2.1 7.6 3.3 7.6 6.8 0 2.9-2.5 5-6.4 5-4.7 0-7.7-2.5-9.8-6l-8.4 4.9z"/></svg>`,
+        react: `<svg viewBox="0 0 128 128" class="w-10 h-10" aria-label="Logo React"><circle cx="64" cy="64" r="11.4" fill="#61DAFB"/><g fill="none" stroke="#61DAFB" stroke-width="6"><ellipse cx="64" cy="64" rx="54" ry="20.6"/><ellipse cx="64" cy="64" rx="54" ry="20.6" transform="rotate(60 64 64)"/><ellipse cx="64" cy="64" rx="54" ry="20.6" transform="rotate(120 64 64)"/></g></svg>`,
+        nextjs: `<svg viewBox="0 0 128 128" class="w-10 h-10" aria-label="Logo Next.js"><circle cx="64" cy="64" r="60" fill="#000000"/><path fill="#FFFFFF" d="M44.5 41.5h10.4v45H44.5v-45zm31.8 0h10.2v33.2L101 94.6l-8.1 6.1L76.3 78v8.5h-10V41.5h10z"/></svg>`,
+        python: `<svg viewBox="0 0 128 128" class="w-10 h-10" aria-label="Logo Python"><path fill="#3776AB" d="M63.4 9.5c-28.4 0-26.6 12.3-26.6 12.3l.1 12.7h27.1v3.8H26.2S8 36.2 8 64.9c0 28.6 15.9 27.6 15.9 27.6h9.5V79.2s-.5-15.9 15.6-15.9h26.8s15.1.2 15.1-14.6V24.4s2.3-14.9-27.5-14.9zm-14.9 8.6c2.7 0 4.9 2.2 4.9 4.9s-2.2 4.9-4.9 4.9-4.9-2.2-4.9-4.9 2.2-4.9 4.9-4.9z"/><path fill="#FFD43B" d="M64.6 118.5c28.4 0 26.6-12.3 26.6-12.3l-.1-12.7H64v-3.8h37.8s18.2 2.1 18.2-26.6c0-28.6-15.9-27.6-15.9-27.6h-9.5v13.3s.5 15.9-15.6 15.9H52.2s-15.1-.2-15.1 14.6v24.3s-2.3 14.9 27.5 14.9zm14.9-8.6c-2.7 0-4.9-2.2-4.9-4.9s2.2-4.9 4.9-4.9 4.9 2.2 4.9 4.9-2.2 4.9-4.9 4.9z"/></svg>`,
+        arduino: `<svg viewBox="0 0 128 128" class="w-10 h-10" aria-label="Logo Arduino"><path fill="none" stroke="#00979D" stroke-width="10" d="M36 44c-11 0-20 9-20 20s9 20 20 20c14 0 22-14 28-20s14-20 28-20c11 0 20 9 20 20s-9 20-20 20c-14 0-22-14-28-20s-14-20-28-20z"/><path stroke="#00979D" stroke-width="6" stroke-linecap="round" d="M28 64h16M92 56v16M84 64h16"/></svg>`,
+        figma: `<svg viewBox="0 0 128 128" class="w-10 h-10" aria-label="Logo Figma"><path fill="#F24E1E" d="M42.7 21.3c0-11.8 9.5-21.3 21.3-21.3h0v42.7H42.7V21.3z"/><path fill="#FF7262" d="M64 0h21.3C97.1 0 106.7 9.5 106.7 21.3S97.1 42.7 85.3 42.7H64V0z"/><path fill="#A259FF" d="M21.3 64c0-11.8 9.5-21.3 21.3-21.3H64v42.7H42.7C30.9 85.3 21.3 75.8 21.3 64z"/><path fill="#1ABCFE" d="M64 64c0-11.8 9.5-21.3 21.3-21.3s21.3 9.5 21.3 21.3-9.5 21.3-21.3 21.3S64 75.8 64 64z"/><path fill="#0ACF83" d="M21.3 106.7c0-11.8 9.5-21.3 21.3-21.3H64v21.3C64 118.5 54.5 128 42.7 128s-21.4-9.5-21.4-21.3z"/></svg>`,
+      };
+
+      const EXPERIENCES = [
+        { role: 'Staff Web & Teknologi', org: 'Ini Lho ITS 2027', period: '2026 — Skrg', tag: 'KEPANITIAAN', badge: 'AKTIF', ascii: '┌─[ILITS]─┐\n│ 2027 :: │\n└──┬───┬──┘', accent: '#E05A2B', bg: 'from-[#FCEEE8] to-[#FAF9F6]', desc: 'Mengembangkan dan memelihara halaman informasi acara serta pengalaman digital interaktif bagi ribuan calon mahasiswa ITS.' },
+        { role: 'Associate Consultant', org: '180 Degrees Consulting ITS', period: '2026 — Skrg', tag: 'KONSULTASI', badge: 'ITS', ascii: '[180DC]\n > data\n > impact', accent: '#4F6BED', bg: 'from-[#EEF1FD] to-[#FAF9F6]', desc: 'Membantu riset pasar, pemetaan proses bisnis, serta rekomendasi solusi teknologi untuk organisasi sosial dan mitra.' },
+        { role: 'Staf Divisi Pemrograman', org: 'KPP ITS Robotics', period: '2026 — Skrg', tag: 'ROBOTICS', badge: 'C/C++', ascii: '┌─[MCU]─┐\n│ o   o │\n└──┬─┬──┘', accent: '#4F6BED', bg: 'from-[#EEF1FD] to-[#FAF9F6]', desc: 'Mengembangkan modul kontrol dasar berbasis C/C++ dan integrasi sensor mikrokontroler untuk riset robotika kampus.' },
+        { role: 'Peserta & Finalis', org: 'Martech Hackathon 2026', period: '2026', tag: 'HACKATHON', badge: '24H', ascii: '> build()\n  status: OK\n  time: 24h', accent: '#E05A2B', bg: 'from-[#FCEEE8] to-[#FAF9F6]', desc: 'Membangun prototipe web otomasi AI dalam 24 jam dengan antarmuka responsif dan integrasi API analitik.' },
+        { role: 'Anggota Aktif', org: 'UKM Kendo ITS', period: '2026 — Skrg', tag: 'ORGANISASI', badge: 'UKM', ascii: '   /\n  /  kendo\n /   ::', accent: '#1A1A1A', bg: 'from-[#ECECE7] to-[#FAF9F6]', desc: 'Melatih disiplin, fokus, dan konsistensi melalui seni bela diri pedang Jepang di lingkungan ITS.' },
+      ];
+
+      const GALLERY_ITEMS = [
+        { id: 1, title: 'Ini Lho ITS 2027', role: 'Staff Web & Teknologi', period: '2026 — Sekarang', year: '2026', desc: 'Berpartisipasi dalam persiapan teknis dan perancangan antarmuka web informasi untuk memperkenalkan kampus ITS kepada siswa SMA di seluruh Indonesia.', tags: ['Next.js', 'UI/UX', 'Kepanitiaan'], ascii: '┌─[ILITS]─┐\n│ 2027 :: │\n└──┬───┬──┘', accent: '#E05A2B', bg: 'from-[#FCEEE8] to-[#FAF9F6]' },
+        { id: 2, title: '180DC ITS', role: 'Associate Consultant', period: '2026 — Sekarang', year: '2026', desc: 'Sesi brainstorming dan penyusunan strategi berbasis data bersama tim multidisiplin untuk membantu mitra sosial memecahkan tantangan operasional.', tags: ['Strategy', 'Research', 'Consulting'], ascii: '[180DC]\n > data\n > impact', accent: '#4F6BED', bg: 'from-[#EEF1FD] to-[#FAF9F6]' },
+        { id: 3, title: 'KPP ITS Robotics Lab', role: 'Staf Divisi Pemrograman', period: '2026 — Sekarang', year: '2026', desc: 'Pengujian dan kalibrasi sensor serta aktuator berbasis mikrokontroler menggunakan bahasa C/C++ untuk pengembangan robot riset.', tags: ['C/C++', 'Arduino', 'Robotics'], ascii: '┌─[MCU]─┐\n│ o   o │\n└──┬─┬──┘', accent: '#4F6BED', bg: 'from-[#EEF1FD] to-[#FAF9F6]' },
+        { id: 4, title: 'Martech Hackathon Pitch', role: 'Peserta & Finalis', period: '2026', year: '2026', desc: 'Membangun prototipe web otomasi AI selama 24 jam penuh dan mempresentasikan solusi di hadapan juri serta mentor industri.', tags: ['Hackathon', 'AI Automation', 'Web'], ascii: '> build()\n  status: OK\n  time: 24h', accent: '#E05A2B', bg: 'from-[#FCEEE8] to-[#FAF9F6]' },
+        { id: 5, title: 'Latihan UKM Kendo ITS', role: 'Anggota Aktif', period: '2026 — Sekarang', year: '2026', desc: 'Latihan rutin Kendo di dojo kampus untuk membangun fokus, ketenangan, dan disiplin diri di luar aktivitas perkuliahan Informatika.', tags: ['Organisasi', 'Kendo', 'Disiplin'], ascii: '   /\n  /  kendo\n /   ::', accent: '#1A1A1A', bg: 'from-[#ECECE7] to-[#FAF9F6]' },
+        { id: 6, title: 'Eksperimen IoT & ESP32', role: 'Personal Lab', period: '2026', year: '2026', desc: 'Prototyping rangkaian telemetri serial dan komunikasi data lokal antara modul ESP32 dan dashboard pemantauan berbasis web.', tags: ['ESP32', 'IoT', 'Serial'], ascii: 'VCC ─●─ TX\nGND ─●─ RX\n  [ESP32]', accent: '#4F6BED', bg: 'from-[#EEF1FD] to-[#FAF9F6]' },
+      ];
+
+      const SKILLS = [
+        { name: 'C', category: 'Programming', logo: 'c', hover: 'hover:border-[#4F6BED]' },
+        { name: 'C++', category: 'Programming', logo: 'cpp', hover: 'hover:border-[#4F6BED]' },
+        { name: 'JavaScript', category: 'Programming', logo: 'js', hover: 'hover:border-[#E05A2B]' },
+        { name: 'TypeScript', category: 'Programming', logo: 'ts', hover: 'hover:border-[#4F6BED]' },
+        { name: 'React', category: 'Programming', logo: 'react', hover: 'hover:border-[#4F6BED]' },
+        { name: 'Next.js', category: 'Programming', logo: 'nextjs', hover: 'hover:border-[#1A1A1A]' },
+        { name: 'Python', category: 'Programming', logo: 'python', hover: 'hover:border-[#4F6BED]' },
+        { name: 'Arduino', category: 'Programming', logo: 'arduino', hover: 'hover:border-[#4F6BED]' },
+        { name: 'Figma', category: 'Design', logo: 'figma', hover: 'hover:border-[#E05A2B]' },
+      ];
+
+      const SKILL_CATEGORIES = ['Semua', 'Programming', 'Design'];
+
+      // --- TOAST ---
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      let toastTimer;
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3000);
+      }
+
+      // --- RENDER PENGALAMAN (Timeline Vertikal ala LinkedIn) ---
+      const expList = document.getElementById('experience-list');
+      expList.innerHTML = EXPERIENCES.map((exp, idx) => {
+        const isLatest = idx === 0;
+        const isActive = exp.period.toLowerCase().includes('skrg') || exp.period.toLowerCase().includes('sekarang');
+        return `
+          <article class="relative group">
+            <!-- Titik Node Timeline -->
+            <span
+              aria-hidden="true"
+              class="absolute -left-6 sm:-left-8 top-5 w-4 h-4 rounded-full border-2 border-[#FAF9F6] flex items-center justify-center transition-transform group-hover:scale-125 ${
+                isLatest ? 'bg-[#E05A2B] ring-4 ring-[#E05A2B]/15' : 'bg-[#1A1A1A]'
+              }"
+            ></span>
+
+            <!-- Kartu Item Pengalaman -->
+            <div class="bg-white border border-[#DFDDD8] rounded-2xl p-4 sm:p-5 hover:border-[#1A1A1A] transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
+                <div class="flex items-start gap-3">
+                  <!-- Mini ASCII Badge / Logo Organisasi -->
+                  <div class="hidden sm:flex w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br ${exp.bg} border border-[#E5E2DC] items-center justify-center">
+                    <span class="font-mono-tech text-[10px] font-semibold" style="color: ${exp.accent}">${exp.badge}</span>
+                  </div>
+                  <div>
+                    <h3 class="text-sm sm:text-base font-semibold text-[#1A1A1A] leading-snug">${exp.role}</h3>
+                    <p class="text-xs sm:text-sm font-medium text-[#E05A2B]">${exp.org}</p>
+                  </div>
+                </div>
+
+                <!-- Periode & Badge Terbaru -->
+                <div class="flex items-center gap-2 sm:flex-col sm:items-end shrink-0">
+                  <span class="font-mono-tech text-[10px] sm:text-[11px] text-[#595959]">${exp.period}</span>
+                  ${
+                    isLatest
+                      ? `<span class="font-mono-tech text-[9px] font-semibold px-2 py-0.5 rounded-full bg-[#E05A2B]/10 text-[#E05A2B] border border-[#E05A2B]/30">TERBARU</span>`
+                      : isActive
+                        ? `<span class="font-mono-tech text-[9px] font-medium px-2 py-0.5 rounded-full bg-[#4F6BED]/10 text-[#4F6BED] border border-[#4F6BED]/30">AKTIF</span>`
+                        : `<span class="font-mono-tech text-[9px] px-2 py-0.5 rounded-full bg-[#FAF9F6] text-[#595959] border border-[#E5E2DC]">${exp.tag}</span>`
+                  }
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-[#595959] leading-relaxed mt-2 sm:pl-14">
+                ${exp.desc}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-1.5 mt-3 sm:pl-14">
+                <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#595959]">#${exp.tag}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // --- RENDER MARQUEE GALERI ---
+      const marqueeTrack = document.getElementById('marquee-track');
+      const doubled = [...GALLERY_ITEMS, ...GALLERY_ITEMS];
+      marqueeTrack.innerHTML = doubled
+        .map(
+          (item) => `
+            <button type="button" data-gallery-id="${item.id}" class="gallery-card text-left w-[260px] sm:w-[300px] shrink-0 bg-white border border-[#E5E2DC] rounded-2xl p-3 hover:border-[#1A1A1A] hover:-translate-y-0.5 transition-all cursor-pointer">
+              <div class="aspect-[16/10] w-full rounded-xl bg-gradient-to-br ${item.bg} border border-[#E5E2DC]/70 flex items-center justify-center p-4">
+                <pre class="font-mono-tech text-xs leading-tight select-none text-left" style="color: ${item.accent}">${item.ascii}</pre>
+              </div>
+              <div class="flex items-center justify-between pt-3 px-1">
+                <span class="text-xs font-medium text-[#1A1A1A] truncate pr-2">${item.title}</span>
+                <span class="font-mono-tech text-[10px] text-[#595959] shrink-0">${item.year} ↗</span>
+              </div>
+            </button>
+          `
+        )
+        .join('');
+
+      // --- MODAL GALERI ---
+      const modal = document.getElementById('gallery-modal');
+      const modalBox = document.getElementById('gallery-modal-box');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalIndex = document.getElementById('modal-index');
+      const modalArtBg = document.getElementById('modal-art-bg');
+      const modalAscii = document.getElementById('modal-ascii');
+      const modalRole = document.getElementById('modal-role');
+      const modalPeriod = document.getElementById('modal-period');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalTags = document.getElementById('modal-tags');
+
+      let isModalOpen = false;
+
+      function openModal(item) {
+        isModalOpen = true;
+        modalIndex.textContent = `:: DOKUMENTASI / #${String(item.id).padStart(2, '0')}`;
+        modalArtBg.className = `aspect-[16/9] w-full rounded-xl bg-gradient-to-br ${item.bg} border border-[#E5E2DC] flex items-center justify-center p-6 mb-5`;
+        modalAscii.style.color = item.accent;
+        modalAscii.textContent = item.ascii;
+        modalRole.textContent = item.role;
+        modalPeriod.textContent = item.period;
+        modalTitle.textContent = item.title;
+        modalDesc.textContent = item.desc;
+        modalTags.innerHTML = item.tags
+          .map(
+            (tag) =>
+              `<span class="font-mono-tech text-[10px] px-2.5 py-1 rounded-full bg-white border border-[#E5E2DC] text-[#1A1A1A]">#${tag}</span>`
+          )
+          .join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        isModalOpen = false;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      marqueeTrack.addEventListener('click', (e) => {
+        const card = e.target.closest('.gallery-card');
+        if (!card) return;
+        const id = Number(card.dataset.galleryId);
+        const item = GALLERY_ITEMS.find((x) => x.id === id);
+        if (item) openModal(item);
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', closeModal);
+      modalBox.addEventListener('click', (e) => e.stopPropagation());
+
+      // --- FILTER KEAHLIAN ---
+      const filtersContainer = document.getElementById('skill-filters');
+      const skillsGrid = document.getElementById('skills-grid');
+      let activeCategory = 'Semua';
+
+      function renderSkills() {
+        filtersContainer.innerHTML = SKILL_CATEGORIES.map((cat) => {
+          const isActive = cat === activeCategory;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-category="${cat}"
+              class="skill-filter-btn font-mono-tech text-[11px] px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${
+                isActive
+                  ? 'bg-[#1A1A1A] text-[#FAF9F6] border-[#1A1A1A]'
+                  : 'bg-white text-[#595959] border-[#E5E2DC] hover:border-[#1A1A1A] hover:text-[#1A1A1A]'
+              }"
+            >${cat}</button>
+          `;
+        }).join('');
+
+        const categoriesToShow =
+          activeCategory === 'Semua'
+            ? SKILL_CATEGORIES.filter((c) => c !== 'Semua')
+            : [activeCategory];
+
+        skillsGrid.innerHTML = categoriesToShow
+          .map((cat) => {
+            const items = SKILLS.filter((s) => s.category === cat);
+            const itemsHtml = items
+              .map(
+                (skill) => `
+                  <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] hover:border-[#1A1A1A] transition-colors">
+                    <div class="w-7 h-7 shrink-0 flex items-center justify-center [&>svg]:w-7 [&>svg]:h-7">${TECH_LOGOS[skill.logo]}</div>
+                    <span class="text-xs sm:text-sm font-medium text-[#1A1A1A]">${skill.name}</span>
+                  </div>
+                `
+              )
+              .join('');
+
+            return `
+              <div class="bg-white border border-[#DFDDD8] rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-[#E5E2DC] pb-2">
+                  <h3 class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#1A1A1A]">${cat}</h3>
+                  <span class="font-mono-tech text-[10px] text-[#595959]">${items.length} item</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${itemsHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      filtersContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.skill-filter-btn');
+        if (!btn) return;
+        activeCategory = btn.dataset.category;
+        renderSkills();
+      });
+
+      renderSkills();
+
+      // --- NAVIGASI MENU PERSONA (KLIK + KEYBOARD ↑ ↓ ENTER) ---
+      const menuButtons = Array.from(document.querySelectorAll('#persona-menu .persona-btn'));
+      let focusedIndex = 0;
+
+      function updateMenuFocus(newIndex) {
+        focusedIndex = newIndex;
+        menuButtons.forEach((btn, i) => {
+          btn.classList.toggle('is-active', i === focusedIndex);
+        });
+      }
+
+      function navigateToSection(sectionId) {
+        const el = document.getElementById(sectionId);
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const header = el.querySelector(`[data-section-header="${sectionId}"]`);
+        if (header) {
+          header.classList.remove('section-pulse');
+          void header.offsetWidth;
+          header.classList.add('section-pulse');
+        }
+      }
+
+      menuButtons.forEach((btn, idx) => {
+        btn.addEventListener('mouseenter', () => updateMenuFocus(idx));
+        btn.addEventListener('click', () => navigateToSection(btn.dataset.target));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isModalOpen) {
+          closeModal();
+          return;
+        }
+        if (isModalOpen || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          updateMenuFocus((focusedIndex + 1) % menuButtons.length);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          updateMenuFocus((focusedIndex - 1 + menuButtons.length) % menuButtons.length);
+        } else if (e.key === 'Enter' && window.scrollY < 450) {
+          e.preventDefault();
+          navigateToSection(menuButtons[focusedIndex].dataset.target);
+        }
+      });
+
+      // --- UNDUH FULL CV ---
+      document.getElementById('download-cv-btn').addEventListener('click', () => {
+        showToast('Mengunduh CV_Samata_Fauzan.pdf...');
+      });
+    })();
+  </script>
+</body>
+</html>
